@@ -1,0 +1,15 @@
+# The model weights: 2.7 GB, and GitHub's limit is 100 MB per file. models/README.md says where to download them.
+models/*.gguf
+
+# Private Ollama model store, logs and caches created when the app runs
+runtime/
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+
+# Python packages installed locally for bench/prune.py (gguf), see README
+tools/

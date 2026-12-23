@@ -1,0 +1,86 @@
+[
+  {
+    "label": "Plain Ollama defaults",
+    "num_ctx": 16384,
+    "env": {
+      "OLLAMA_FLASH_ATTENTION": "",
+      "OLLAMA_KV_CACHE_TYPE": ""
+    },
+    "gpu_percent": 60,
+    "total_gb": 4.05,
+    "vram_gb": 2.44,
+    "prompt_tokens": 1146,
+    "prompt_tps": 254.8,
+    "gen_tokens": 67,
+    "gen_tps": 12.4,
+    "load_s": 41.2,
+    "server_start_s": 13.0,
+    "first_answer_s": 51.2
+  },
+  {
+    "label": "+ flash attention + 8-bit KV cache",
+    "num_ctx": 16384,
+    "env": {},
+    "gpu_percent": 63,
+    "total_gb": 3.84,
+    "vram_gb": 2.41,
+    "prompt_tokens": 1146,
+    "prompt_tps": 248.9,
+    "gen_tokens": 73,
+    "gen_tps": 12.7,
+    "load_s": 43.1,
+    "server_start_s": 13.4,
+    "first_answer_s": 53.6
+  },
+  {
+    "label": "+ 256 MB safety margin (instead of 1 GB)",
+    "num_ctx": 16384,
+    "env": {
+      "LLAMA_ARG_FIT_TARGET": "256"
+    },
+    "gpu_percent": 100,
+    "total_gb": 3.22,
+    "vram_gb": 3.22,
+    "prompt_tokens": 1146,
+    "prompt_tps": 290.5,
+    "gen_tokens": 73,
+    "gen_tps": 18.0,
+    "load_s": 30.6,
+    "server_start_s": 13.5,
+    "first_answer_s": 38.7
+  },
+  {
+    "label": "same, 8K context",
+    "num_ctx": 8192,
+    "env": {
+      "LLAMA_ARG_FIT_TARGET": "256"
+    },
+    "gpu_percent": 100,
+    "total_gb": 3.03,
+    "vram_gb": 3.03,
+    "prompt_tokens": 1146,
+    "prompt_tps": 291.4,
+    "gen_tokens": 73,
+    "gen_tps": 17.8,
+    "load_s": 33.6,
+    "server_start_s": 13.2,
+    "first_answer_s": 41.7
+  },
+  {
+    "label": "same, 32K context",
+    "num_ctx": 32768,
+    "env": {
+      "LLAMA_ARG_FIT_TARGET": "256"
+    },
+    "gpu_percent": 76,
+    "total_gb": 4.24,
+    "vram_gb": 3.22,
+    "prompt_tokens": 1146,
+    "prompt_tps": 270.8,
+    "gen_tokens": 73,
+    "gen_tps": 14.6,
+    "load_s": 35.8,
+    "server_start_s": 13.1,
+    "first_answer_s": 45.1
+  }
+]

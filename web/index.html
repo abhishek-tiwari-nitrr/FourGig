@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>FourGig</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%234f46e5'/><text x='50' y='73' font-size='66' font-weight='700' font-family='system-ui,sans-serif' text-anchor='middle' fill='white'>4</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">4</span>
+      <div>
+        <h1 id="app-name">FourGig</h1>
+        <p class="sub" id="model-label">Runs on this laptop</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="status" data-state="loading" role="status">Connecting…</span>
+      <button id="new-chat" class="ghost" type="button" title="Start a new conversation">+ New chat</button>
+    </div>
+  </header>
+
+  <main id="scroll">
+    <section id="welcome" class="welcome">
+      <h2>Hi! How can I help you today?</h2>
+      <p>I'm an AI assistant that runs <strong>entirely on this computer</strong>.
+         Your chats stay private and work without the internet.</p>
+      <div class="suggestions">
+        <button type="button" data-prompt="Write a short, polite email asking my manager for a day off next Friday.">
+          <span>✉️</span> Write a polite email asking for a day off</button>
+        <button type="button" data-prompt="Explain how the internet works, as if I'm 12 years old.">
+          <span>🌐</span> Explain how the internet works, simply</button>
+        <button type="button" data-mode="think" data-prompt="A shop gives 20% off, and then another 10% off the new price. What is the total discount? Is it 30%?">
+          <span>🧮</span> A 20% discount, then 10% more. Is that 30% off?</button>
+        <button type="button" data-prompt="Write a Python function that checks whether a word is a palindrome, with a short explanation.">
+          <span>💻</span> Write a Python palindrome checker</button>
+      </div>
+    </section>
+    <div id="messages" aria-live="polite"></div>
+  </main>
+
+  <footer class="composer-wrap">
+    <div class="modes" role="radiogroup" aria-label="Answer mode">
+      <button type="button" role="radio" data-mode="quick" aria-checked="true">⚡ Quick</button>
+      <button type="button" role="radio" data-mode="think" aria-checked="false">🧠 Think deeply</button>
+      <span class="mode-hint" id="mode-hint">Fast answers for everyday questions.</span>
+    </div>
+    <form id="composer" class="composer">
+      <label for="input" class="sr-only">Your message</label>
+      <textarea id="input" rows="1" placeholder="Ask me anything…" autocomplete="off"></textarea>
+      <button id="send" class="send" type="submit" aria-label="Send" title="Send (Enter)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <button id="stop" class="stop" type="button" aria-label="Stop" title="Stop (Esc)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button>
+    </form>
+    <p class="fineprint">Enter to send · Shift+Enter for a new line · AI can make mistakes, so check important facts.</p>
+  </footer>
+
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

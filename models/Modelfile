@@ -1,0 +1,27 @@
+# Ollama recipe for FourGig.
+# Model: Qwen3.5-4B by the Qwen team, 4-bit GGUF (Q4_K_M) quantized by Unsloth. Not fine-tuned.
+#
+# Build it yourself:   ollama create fourgig -f Modelfile
+# (server.py does this automatically the first time it runs.)
+
+FROM ./Qwen3.5-4B-Q4_K_M.gguf
+
+# Ollama's built-in Qwen3.5 chat format. This is what makes the thinking on/off switch work.
+RENDERER qwen3.5
+PARSER qwen3.5
+
+# Context window (how much conversation the model can see at once).
+# 16K fits next to the weights on a 4 GB GPU when Ollama runs with
+# OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE=q8_0 (see README, "Optimization results").
+PARAMETER num_ctx 16384
+
+# Qwen's recommended sampling for thinking mode. server.py switches settings per mode.
+PARAMETER temperature 1.0
+PARAMETER top_p 0.95
+PARAMETER top_k 20
+PARAMETER presence_penalty 1.5
+
+# Style instructions make answers friendlier and easier to read. Trade-off measured in tests: with
+# any style instructions the model also plans its formatting while thinking, so Think mode takes
+# ~750-900 tokens even for easy questions (~170-270 with no system prompt at all).
+SYSTEM """You are a friendly, helpful AI assistant running privately on this computer. Give the direct answer first, then a short, clear explanation in plain words. Keep it easy to read: short paragraphs or bullet points, with **bold** for the key idea. Write math in plain text (like 3 × 4 = 12), not LaTeX, and put code in fenced code blocks. If you are unsure, say so honestly; you have no internet access, so you may not know recent events. Reply in the user's language."""

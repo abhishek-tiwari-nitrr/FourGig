@@ -1,0 +1,73 @@
+[
+  {
+    "removed": "nothing (original)",
+    "tps": 18.8,
+    "same_text_pct": 100,
+    "identical": 12,
+    "checks_passed": 3
+  },
+  {
+    "removed": "block 0 (layers 0-3)",
+    "tps": 21.0,
+    "same_text_pct": 0,
+    "identical": 0,
+    "checks_passed": 0,
+    "example": "35e\nn2m .m1the9254q.e|3533533333383353535355555555555555555555555555"
+  },
+  {
+    "removed": "block 1 (layers 4-7)",
+    "tps": 20.8,
+    "same_text_pct": 2,
+    "identical": 0,
+    "checks_passed": 3,
+    "example": "The capital of Australia is Canberra. It is home to the Australian Par"
+  },
+  {
+    "removed": "block 2 (layers 8-11)",
+    "tps": 21.3,
+    "same_text_pct": 4,
+    "identical": 0,
+    "checks_passed": 3,
+    "example": "The capital of Australia is **Canberra**.\n\nIt is located in the southe"
+  },
+  {
+    "removed": "block 3 (layers 12-15)",
+    "tps": 20.9,
+    "same_text_pct": 4,
+    "identical": 0,
+    "checks_passed": 2,
+    "example": "The capital of Australia is **Canberra**. It was chosen as a compromis"
+  },
+  {
+    "removed": "block 4 (layers 16-19)",
+    "tps": 20.8,
+    "same_text_pct": 2,
+    "identical": 0,
+    "checks_passed": 2,
+    "example": "The capital of Australia is **Canberra**. It was chosen as the seat of"
+  },
+  {
+    "removed": "block 5 (layers 20-23)",
+    "tps": 20.8,
+    "same_text_pct": 1,
+    "identical": 0,
+    "checks_passed": 1,
+    "example": "The capital of Australia is **Sydney**.\n\nThis is incorrect. The offici"
+  },
+  {
+    "removed": "block 6 (layers 24-27)",
+    "tps": 20.8,
+    "same_text_pct": 4,
+    "identical": 0,
+    "checks_passed": 1,
+    "example": "The answer is **no single city** serves as the sole capital of Austral"
+  },
+  {
+    "removed": "block 7 (layers 28-31)",
+    "tps": 20.9,
+    "same_text_pct": 1,
+    "identical": 0,
+    "checks_passed": 1,
+    "example": "There isn't\u5355\u4e00capital\uff1binstead\u5b83\u6709\u591a\u4e2a centres governance\u5206\u522b\u4e3a Canberraberra C"
+  }
+]
